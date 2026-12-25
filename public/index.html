@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Onzelope</title>
+  <link rel="icon" href="/icon.svg">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <main>
+    <a class="logo" href="/">Onzelope</a>
+
+    <section id="write" hidden>
+      <h1>Send a secret that can be read once</h1>
+      <p>It is encrypted in your browser. The server never sees the text or the key.</p>
+      <form class="card" id="write-form">
+        <label for="text">Your secret</label>
+        <textarea id="text" rows="6" required></textarea>
+        <label for="hours">If nobody reads it, delete after</label>
+        <select id="hours">
+          <option value="1">1 hour</option>
+          <option value="24" selected>1 day</option>
+          <option value="168">7 days</option>
+        </select>
+        <button>Encrypt and seal</button>
+        <p id="error" role="alert"></p>
+      </form>
+    </section>
+
+    <section id="share" hidden>
+      <h1>Sealed. Now send the link</h1>
+      <p>It works once. Don’t open it yourself, or the secret will be gone.</p>
+      <div class="card">
+        <label for="link">One-time link</label>
+        <textarea id="link" rows="4" readonly></textarea>
+        <button id="copy">Copy link</button>
+      </div>
+    </section>
+
+    <section id="open" hidden>
+      <h1>Someone sent you a secret</h1>
+      <p>You can open it once. After that it is deleted from the server.</p>
+      <div class="card">
+        <button id="open-button">Open and burn</button>
+        <p id="open-error" role="alert"></p>
+      </div>
+    </section>
+
+    <section id="read" hidden>
+      <h1>Opened and deleted</h1>
+      <p>Save the text now. It will be gone when you leave this page.</p>
+      <div class="card">
+        <label for="secret">The secret</label>
+        <textarea id="secret" rows="6" readonly></textarea>
+      </div>
+    </section>
+
+    <section id="gone" hidden>
+      <h1>Nothing here</h1>
+      <p>This secret was already opened, or it expired. If you didn’t open it, tell the sender.</p>
+    </section>
+  </main>
+</body>
+</html>
