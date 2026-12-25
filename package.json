@@ -1,0 +1,13 @@
+{
+  "name": "onzelope",
+  "version": "1.0.0",
+  "description": "Share a secret that can only be read once",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "start": "node server.js"
+  }
+}
